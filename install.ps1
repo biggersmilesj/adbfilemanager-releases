@@ -30,6 +30,9 @@ Invoke-WebRequest -Uri $ZipUrl -OutFile $TempZip -UseBasicParsing
 Write-Host "[*] Installing to $InstallDir..." -ForegroundColor Cyan
 if (Test-Path $InstallDir) {
     Get-Process -Name "ADB_FileManager_Package" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+    Start-Sleep -Milliseconds 400
+    $internalDir = Join-Path $InstallDir "_internal"
+    if (Test-Path $internalDir) { Remove-Item $internalDir -Recurse -Force -ErrorAction SilentlyContinue }
 }
 New-Item -ItemType Directory -Path $InstallDir -Force | Out-Null
 Expand-Archive -Path $TempZip -DestinationPath $InstallDir -Force
