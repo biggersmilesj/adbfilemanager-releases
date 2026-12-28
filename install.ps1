@@ -6,7 +6,6 @@
 $ErrorActionPreference = "Stop"
 $PublicReleaseRepo = "biggersmilesj/adbfilemanager-releases"
 $InstallDir = Join-Path $env:USERPROFILE "ADB_Workbench"
-$ZipUrl = "https://github.com/$PublicReleaseRepo/releases/latest/download/ADB_FileManager_Windows.zip"
 $TempZip = Join-Path $env:TEMP "ADB_FileManager_Windows.zip"
 
 Write-Host "=====================================================" -ForegroundColor Cyan
@@ -16,15 +15,21 @@ Write-Host ""
 
 # 1. Check ADB (optional warning only)
 if (-not (Get-Command adb -ErrorAction SilentlyContinue)) {
-    Write-Host "[WARN] Android Platform Tools (adb) not found on PATH." -ForegroundColor Yellow
-    Write-Host "       Download from: https://developer.android.com/tools/releases/platform-tools" -ForegroundColor Gray
+    Write-Host "Android Platform Tools (adb) not found. The app will offer to download it." -ForegroundColor Yellow
     Write-Host ""
 }
 
 # 2. Download compiled Windows release ZIP
 Write-Host "[*] Downloading latest release from $PublicReleaseRepo..." -ForegroundColor Cyan
 if (Test-Path $TempZip) { Remove-Item $TempZip -Force }
-Invoke-WebRequest -Uri $ZipUrl -OutFile $TempZip -UseBasicParsing
+$release = Invoke-RestMethod -Uri "https://api.github.com/repos/$PublicReleaseRepo/releases/latest" -UseBasicParsing
+$asset = $release.assets | Where-Object { $_.name -eq "ADB_FileManager_Windows.zip" } | Select-Object -First 1
+if (-not $asset -or "$($asset.digest)" -notmatch "^sha256:[0-9a-f]{64}$") { throw "GitHub gave no checksum for the download. Please try again later." }
+Invoke-WebRequest -Uri $asset.browser_download_url -OutFile $TempZip -UseBasicParsing
+if ("sha256:" + (Get-FileHash $TempZip -Algorithm SHA256).Hash.ToLower() -ne $asset.digest) {
+    Remove-Item $TempZip -Force
+    throw "The downloaded file is damaged or was changed on the way. Nothing was installed."
+}
 
 # 3. Extract to ~/ADB_Workbench
 Write-Host "[*] Installing to $InstallDir..." -ForegroundColor Cyan

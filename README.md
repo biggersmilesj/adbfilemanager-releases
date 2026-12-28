@@ -1,4 +1,4 @@
-# ADB Workbench v8.9.6+1 — Official Windows Releases
+# ADB Workbench v9.0.0 — Official Windows Releases
 
 Portable Windows distribution for **ADB Workbench** (no Python installation required).
 Source code is kept private; compiled Windows binaries and the portable installer are published here.
@@ -19,17 +19,26 @@ Downloads `ADB_FileManager_Windows.zip` into `%USERPROFILE%\ADB_Workbench`, clea
 2. Extract the ZIP folder anywhere on Windows.
 3. Run **`ADB_FileManager_Package.exe`** (or `run.bat`) to launch the workbench.
 
-## Highlights in v8.9.6+1
+## Highlights in v9.0.0
 
-- **Clean 7-Tab Workspace**: Simplified navigation across **Connect Phone**, **Browse Files**, **Backup & Restore**, **WhatsApp**, **Apps & Bloatware**, **Cleaner**, and **Screen Mirror**, with persistent **Saved Backups** and **Active Jobs** drawers.
-- **3-Tier Turbo Transfer Engine**: **Shizuku-Next** (`uid=2000` raw TCP socket), **Helper APK** direct socket, and **4-Stream ADB Tar** / direct socket transfers with automatic size-based routing.
-- **Connect Phone Hub**: Simultaneous USB & Wi-Fi Debugging (mDNS discovery, QR pairing, 6-digit pairing code, direct IP:Port, and 1-click TCP/IP 5555 switch).
-- **Master Backup, Selective Restore & Two-Way Delta Sync**: Bundle user apps (base + split APKs + optional `Android/data` / `OBB`) and selected `/sdcard` folders into one restore point, selectively restore, and skip unchanged files.
-- **WhatsApp Migration Studio**: Scoped-storage-aware (`/sdcard/Android/media/...`) tar-stream transfer for WhatsApp & WhatsApp Business with split-APK extraction and `.crypt14`/`.crypt15` checks.
-- **Browse Files, Bloatware Inspector & Screen Mirror**: Subfolder search, rename/delete, OEM/telemetry bloatware detection (`Bloatware` filter + safety notes), safe cache cleaner, and live screen preview.
-- **1-Click Auto Update & Public Share**: Reliable GitHub update detection, in-place **1-Click Auto Update & Restart**, and QR/ZIP sharing.
+- **Move to New Phone**: connect the old and the new phone and copy folders, apps and contacts across. Files the new phone already has are skipped, nothing is overwritten, and every file's size is checked after it arrives.
+- **Backup & Restore**: each phone is recognised by its hardware ID and has its own folder, `<backup folder>/<phone name>/`. Only new or changed files are copied, and nothing is ever removed from a backup. A restore skips files the phone already has and keeps newer ones.
+- **Contacts, SMS and call history**: saved as readable files, with contact photos. Contacts are imported on the new phone with a tap; SMS and call history are added to it directly. Picture messages (MMS) are not included. Nothing is installed on the phone for this.
+- **Free Up Space**: temporary files, exact duplicate photos and videos, and apps not used lately.
+- **WhatsApp**: back up, restore or move chats and media for WhatsApp and WhatsApp Business. Try WhatsApp's own *Transfer chats* first.
+- **Keeps going**: when the cable or Wi-Fi drops, the app waits, reconnects and carries on. Large videos continue where they stopped.
+- **Manage Apps**: save, freeze or remove apps, and open their page to clear the cache, or erase their data. Apps the phone needs are protected, and frozen or removed built-in apps can be brought back.
+- **Browse Files, Screen Mirror**: everyday tools for a connected phone.
+- **Picture guide** for turning on USB debugging on Samsung, Xiaomi, Realme, OPPO, OnePlus, vivo and other phones.
+- **Checked updates**: an update is installed only when it matches the checksum published on GitHub.
+- **USB or Wi-Fi**: a cable is fastest. Wi-Fi pairing works by QR code or 6-digit code. *Home > Advanced > Test Copy Speed* picks the fastest method that copies correctly on that phone.
+- **ADB included on request**: if ADB is missing, the app offers to download it from Google.
+
+Apps move without their logins or private data, because Android does not let any PC tool read them.
+
+Versions up to 8.9.6 could install a helper app called *ADB Workbench Helper* on the phone. It is discontinued and unsafe on shared Wi-Fi. Uninstall it if you still have it.
 
 ## Prerequisites
 
-- **Android Platform Tools (`adb.exe`)** installed or extracted on your Windows `PATH` (`C:\adb\adb.exe` etc.).
+- Windows. ADB is downloaded from Google on first use if it is missing.
 - **USB Debugging** or **Wireless Debugging** enabled in Android Developer Options.
